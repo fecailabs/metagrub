@@ -1,0 +1,4 @@
+/metagrub
+/dist/
+*.log
+*.out
