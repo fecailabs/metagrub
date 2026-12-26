@@ -39,6 +39,10 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return 0
 	case "read":
 		return runRead(args[1:], stdout, stderr)
+	case "crawl":
+		return runCrawlMode(args[1:], stdout, stderr)
+	case "summary":
+		return runSummary(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "metagrub: unknown mode %q\n\n", args[0])
 		fmt.Fprintln(stderr, usageText)
