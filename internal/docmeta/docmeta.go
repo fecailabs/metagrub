@@ -120,6 +120,12 @@ func Extract(kind string, data []byte) (Metadata, error) {
 	switch kind {
 	case KindPDF:
 		return extractPDF(data), nil
+	case KindOLE:
+		return extractOLE(data), nil
+	case KindOOXML:
+		return extractOOXML(data)
+	case KindODF:
+		return extractODF(data)
 	default:
 		return Metadata{}, fmt.Errorf("unsupported document kind %q", kind)
 	}
