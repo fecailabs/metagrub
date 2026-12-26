@@ -37,6 +37,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case "-version", "--version":
 		fmt.Fprintf(stdout, "metagrub %s\n", Version)
 		return 0
+	case "read":
+		return runRead(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "metagrub: unknown mode %q\n\n", args[0])
 		fmt.Fprintln(stderr, usageText)
